@@ -8,7 +8,8 @@
     "./skills/live/backend/spring-boot-maintainability-audit",
     "./skills/live/backend/spring-boot-engineering-standards",
     "./skills/live/backend/spring-boot-verification-setup",
-    "./skills/live/backend/spring-boot-test-gap-audit"
+    "./skills/live/backend/spring-boot-test-gap-audit",
+    "./skills/live/backend/spring-boot-ai-harness-audit"
   ],
   "agents": ["./agents/live/backend/test-auditor-java.md"]
 }

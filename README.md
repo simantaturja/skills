@@ -53,6 +53,7 @@ agents/
 | `turja-skills:spring-boot-engineering-standards` | Set up conventions and executable guardrails (Spotless, Checkstyle, Error Prone, ArchUnit, JaCoCo, PIT), ratcheted CI gates, ADRs |
 | `turja-skills:spring-boot-verification-setup` | Build a verification layer — verify skill that boots the app and drives E2E flows, property/differential tests, commit gates |
 | `turja-skills:spring-boot-test-gap-audit` | Read-only audit of which test types are missing per component (matrix), assertion strength via PIT, agent-readiness scorecard, prioritised backlog |
+| `turja-skills:spring-boot-ai-harness-audit` | Read-only audit of the repo's AI harness (CLAUDE.md/AGENTS.md, skills, hooks, permissions, MCP) — verifies commands/paths, cold-start walkthrough, scorecard, paste-ready fixes |
 
 ### In Progress
 
