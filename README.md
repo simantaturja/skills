@@ -25,6 +25,7 @@ Once installed, skills are invokable as `/turja-skills:<skill-name>` (e.g. `/tur
 skills/
   live/          # ready skills, grouped by category (must be in plugin.json)
     productivity/
+    backend/
   in-progress/   # drafts (must NOT be in plugin.json)
   deprecated/    # retired skills
 agents/
@@ -47,6 +48,10 @@ agents/
 | `turja-skills:ticket-refiner` | Refine a vague Jira/ClickUp ticket — interviews user, rewrites with title, problem, scope, and acceptance criteria |
 | `turja-skills:ticket-splitter` | Split a large Jira/ClickUp ticket into smaller, independently reviewable sub-tasks with clear scope and acceptance criteria |
 | `turja-skills:teach-me-crazy` | Teacher persona — explains concepts clearly with engaging analogies |
+| `turja-skills:spring-boot-bug-hunt` | Evidence-based bug audit of Spring Boot services — verified, prioritised findings (transactions, N+1, security, concurrency) |
+| `turja-skills:spring-boot-maintainability-audit` | Code-health audit — smells, duplication, complexity, dead code, AI slop — plus safe behaviour-preserving refactoring |
+| `turja-skills:spring-boot-engineering-standards` | Set up conventions and executable guardrails (Spotless, Checkstyle, Error Prone, ArchUnit, JaCoCo, PIT), ratcheted CI gates, ADRs |
+| `turja-skills:spring-boot-verification-setup` | Build a verification layer — verify skill that boots the app and drives E2E flows, property/differential tests, commit gates |
 
 ### In Progress
 

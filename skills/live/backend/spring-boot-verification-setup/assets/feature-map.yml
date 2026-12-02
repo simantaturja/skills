@@ -1,0 +1,34 @@
+# verification/feature-map.yml — the E2E rubric. Owners review; agents use it to verify changes.
+version: 1
+service: order-service
+base_url: http://localhost:8080
+auth:
+  how: "POST /api/auth/token with seeded user verify-user / verify-pass → bearer token"
+flows:
+  - id: checkout
+    title: Customer checks out a cart
+    criticality: critical
+    owner: "@payments-team"
+    preconditions:
+      - "Product SKU-1 exists with stock >= 1 (seeded)"
+      - "Payment provider stubbed (WireMock) to approve"
+    steps:
+      - name: create cart
+        request: "POST /api/carts"
+        expect: { status: 201, body: { id: present } }
+      - name: add item
+        request: "POST /api/carts/{cartId}/items {sku: SKU-1, qty: 1}"
+        expect: { status: 200, body: { total: "> 0" } }
+      - name: place order
+        request: "POST /api/orders {cartId}"
+        expect:
+          status: 201
+          body: { status: CONFIRMED }
+          db: "orders row with status CONFIRMED; stock for SKU-1 decremented by 1"
+          events: "OrderPlaced published to topic orders.v1 within 10s"
+          outbound: "exactly one charge request to payment provider"
+    failure_modes:
+      - "payment declined → 402 ProblemDetail, order status PAYMENT_FAILED, stock unchanged"
+      - "out of stock → 409, no charge request sent"
+    e2e_test: "src/test/java/com/example/orders/e2e/CheckoutE2E.java"
+    smoke: true

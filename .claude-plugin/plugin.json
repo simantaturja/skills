@@ -3,7 +3,11 @@
   "skills": [
     "./skills/live/productivity/ticket-refiner",
     "./skills/live/productivity/ticket-splitter",
-    "./skills/live/productivity/teach-me-crazy"
+    "./skills/live/productivity/teach-me-crazy",
+    "./skills/live/backend/spring-boot-bug-hunt",
+    "./skills/live/backend/spring-boot-maintainability-audit",
+    "./skills/live/backend/spring-boot-engineering-standards",
+    "./skills/live/backend/spring-boot-verification-setup"
   ],
   "agents": ["./agents/live/backend/test-auditor-java.md"]
 }

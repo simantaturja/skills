@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Git hook: stamp each commit with how it was verified. Install: git config core.hooksPath .githooks
+MSG_FILE="$1"; SOURCE="${2:-}"
+[ "$SOURCE" = "merge" ] && exit 0
+grep -q '^Verified-by:' "$MSG_FILE" && exit 0
+ROOT="$(git rev-parse --show-toplevel)"; LAST="$ROOT/.eng-audit/verify/last-run.json"
+fp() { # tree hash of the working tree (tracked + untracked, respects .gitignore), independent of staging
+  local idx; idx="$(mktemp)"; cp "$(git rev-parse --git-dir)/index" "$idx" 2>/dev/null || true
+  GIT_INDEX_FILE="$idx" git add -A -- . ':(exclude).eng-audit' >/dev/null 2>&1
+  GIT_INDEX_FILE="$idx" git write-tree | cut -c1-16; rm -f "$idx"; }
+MODE="none"; FP="$(fp)"
+if [ -f "$LAST" ] && grep -q '"result":"pass"' "$LAST" && grep -q "\"fingerprint\":\"$FP\"" "$LAST"; then
+  MODE=$(sed -E 's/.*"mode":"([a-z]+)".*/\1/' "$LAST")
+fi
+git interpret-trailers --in-place --if-exists replace --trailer "Verified-by: $MODE" --trailer "Verified-tree: $FP" "$MSG_FILE"
